@@ -1,0 +1,41 @@
+/* Media queries per layout responsive */
+@media (max-width: 1024px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .container {
+    padding: var(--space-sm);
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    flex-direction: column;
+    padding: var(--space-sm);
+  }
+  
+  .logo-container {
+    margin-right: 0;
+    margin-bottom: var(--space-sm);
+  }
+  
+  .nav-buttons {
+    margin-left: 0;
+    margin-top: var(--space-sm);
+  }
+  
+  h1 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .print-controls {
+    flex-direction: column;
+  }
+  
+  .weight-control, .copies-control {
+    width: 100%;
+  }
+} 

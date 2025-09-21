@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestore Database - Nome Tua Azienda</title>
+    <link rel="stylesheet" href="/db-manager/styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo-container">
+            <img src="/assets/logo.png" alt="Logo Aziendale" class="logo">
+        </div>
+        <h1>Gestore Database Prodotti</h1>
+        <nav class="nav-links">
+            <a href="/" class="nav-button" id="homeBtn">Torna alla Stampa</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="toolbar">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Cerca prodotto...">
+                <button id="searchBtn" class="btn primary">Cerca</button>
+                <button id="resetBtn" class="btn secondary">Reset</button>
+            </div>
+            <button id="addRowBtn" class="btn success">
+                <span class="material-icons">add</span> Aggiungi Riga
+            </button>
+            <button id="importBtn" class="btn info">Importa CSV</button>
+            <button id="exportBtn" class="btn info">Esporta CSV</button>
+        </div>
+
+        <div class="table-container">
+            <div class="table-wrapper">
+                <table id="productsTable">
+                    <thead>
+                        <tr>
+                            <th>Codice</th>
+                            <th>Descrizione</th>
+                            <th>Categoria</th>
+                            <th>Descrizione2</th>
+                            <th>Ingredienti</th>
+                            <th>Peso (g)</th>
+                            <th>Prezzo</th>
+                            <th>Scadenza (gg)</th>
+                            <th>Conservazione</th>
+                            <th>Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- I dati verranno inseriti qui dinamicamente -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination">
+                <button id="prevPage" class="btn">Precedente</button>
+                <span id="pageInfo">Pagina 1 di 1</span>
+                <button id="nextPage" class="btn">Successiva</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal per importare CSV -->
+    <div id="importModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Importa da CSV</h2>
+                <span class="close-btn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="importForm">
+                    <div class="form-group">
+                        <label for="csvFile">Seleziona file CSV</label>
+                        <input type="file" id="csvFile" accept=".csv" required>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="headerRow" checked>
+                        <label for="headerRow">Il file contiene una riga di intestazione</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="overwriteExisting">
+                        <label for="overwriteExisting">Sovrascrivi prodotti esistenti</label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn secondary" id="cancelImportBtn">Annulla</button>
+                        <button type="submit" class="btn primary">Importa</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal di conferma eliminazione -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content confirm-modal">
+            <div class="modal-header">
+                <h2>Conferma Eliminazione</h2>
+                <span class="close-btn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Sei sicuro di voler eliminare il prodotto:</p>
+                <p id="deleteProductInfo" class="text-center" style="font-weight: 500; margin: 16px 0;"></p>
+                <div class="form-actions">
+                    <button type="button" class="btn secondary" id="cancelDeleteBtn">Annulla</button>
+                    <button type="button" class="btn danger" id="confirmDeleteBtn">Elimina</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/db-manager/scripts/table-manager.js"></script>
+    <script src="/db-manager/scripts/inline-editor.js"></script>
+    <script src="/db-manager/scripts/main.js"></script>
+</body>
+</html>

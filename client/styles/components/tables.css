@@ -1,0 +1,98 @@
+/* Stili per la tabella dei prodotti */
+.products-table-container {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: var(--space-md);
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background-color: white;
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.products-table th {
+  background-color: var(--light-color, #f5f7fa);
+  position: sticky;
+  top: 0;
+  padding: var(--space-sm);
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-color);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.products-table td {
+  padding: var(--space-sm);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.products-table tr:hover {
+  background-color: rgba(0, 191, 165, 0.05);
+  cursor: pointer;
+}
+
+.products-table tr.selected {
+  background-color: rgba(0, 191, 165, 0.15);
+}
+
+.products-table .action-cell {
+  text-align: right;
+}
+
+.products-table .select-btn {
+  background: none;
+  border: none;
+  color: var(--accent-color);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--border-radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.products-table .select-btn:hover {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+.no-products {
+  padding: var(--space-md);
+  text-align: center;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* Aggiungi questi stili per il selettore di etichette */
+.labels-filter {
+  margin-bottom: var(--space-md);
+}
+
+.filter-buttons {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.filter-btn {
+  flex: 1;
+  background-color: white;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: var(--space-xs) var(--space-sm);
+  font-weight: 500;
+  color: var(--text-color);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  border-color: var(--primary-light);
+}
+
+.filter-btn.active {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+} 

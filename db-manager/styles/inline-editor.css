@@ -1,0 +1,161 @@
+/* Stili per l'editing inline */
+.editable-cell {
+    position: relative;
+    cursor: pointer;
+    padding: 12px 16px;
+    border: 1px solid var(--gray-200);
+    transition: background-color 0.2s ease;
+}
+
+.editable-cell:hover {
+    background-color: var(--gray-100);
+}
+
+.editable-cell.editing {
+    padding: 0 !important;
+    background-color: #e3f2fd !important; 
+    outline: 2px solid var(--primary-color);
+    z-index: 10;
+    position: relative;
+}
+
+.cell-editor {
+    width: 100%;
+    height: 100%;
+    padding: 12px 16px;
+    border: none;
+    background-color: white;
+    font-family: inherit;
+    font-size: inherit;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.cell-editor:focus {
+    outline: none;
+}
+
+/* Stile Excel per le nuove righe */
+.new-row {
+    background-color: rgba(52, 168, 83, 0.05);
+}
+
+.new-row td {
+    border: 1px solid var(--gray-300) !important;
+    background-color: #f8f9fa;
+    box-shadow: inset 0 0 0 1px white;
+}
+
+.new-row .editable-cell {
+    min-width: 80px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.new-row .editable-cell:empty::before {
+    content: '';
+    display: inline-block;
+    min-height: 18px;
+}
+
+/* Stile Excel per la tabella */
+#productsTable {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+#productsTable th {
+    background-color: #f1f3f4;
+    border: 1px solid var(--gray-300);
+    font-weight: 500;
+}
+
+#productsTable td {
+    border: 1px solid var(--gray-200);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.action-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: var(--transition);
+}
+
+.edit-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.edit-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+.delete-btn {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #d32f2f;
+}
+
+.save-row-btn {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.save-row-btn:hover {
+    background-color: #2d8e47;
+}
+
+.cancel-row-btn {
+    background-color: var(--gray-300);
+    color: var(--gray-800);
+}
+
+.cancel-row-btn:hover {
+    background-color: var(--gray-400);
+}
+
+.required-cell {
+    position: relative;
+}
+
+.required-cell::after {
+    content: '*';
+    color: var(--accent-color);
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 14px;
+}
+
+.validation-error {
+    border: 1px solid var(--accent-color) !important;
+    background-color: rgba(234, 67, 53, 0.05) !important;
+}
+
+.validation-error::after {
+    content: '⚠️';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    color: var(--accent-color);
+}
+
+.actions-cell {
+    pointer-events: none !important;
+}
+
+.actions-cell button {
+    tabindex: -1;
+    pointer-events: all !important;
+}

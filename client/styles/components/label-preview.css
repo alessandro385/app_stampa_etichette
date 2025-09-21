@@ -1,0 +1,246 @@
+/* Design etichetta ottimizzato per stampanti termiche */
+.label-preview {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 15px;
+    margin: 0 auto var(--space-sm); /* Modifica il margine */
+    width: 80mm; /* Larghezza standard per molte stampanti termiche */
+    min-height: auto;
+    max-height: 100%;
+    overflow-y: auto;
+    position: relative;
+}
+
+.label-content {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Courier New', monospace; /* Font simile a quelli delle stampanti termiche */
+    font-size: 9pt;
+    line-height: 1.2;
+}
+
+/* Header con logo e nome prodotto */
+.header {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 4px;
+    border-bottom: 1px dashed #ddd;
+    padding-bottom: 3px;
+}
+
+.logo {
+    width: 35px;
+    height: auto;
+    margin-right: 5px;
+}
+
+.product-info {
+    flex: 1;
+}
+
+.product-name {
+    font-size: 11pt;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.product-description {
+    font-size: 9pt;
+    font-style: italic;
+    color: #555;
+}
+
+/* Contenuto dell'etichetta in formato lineare semplice */
+.label-section {
+    margin-bottom: 3px;
+    padding-bottom: 3px;
+}
+
+.ingredients {
+    font-size: 8pt;
+    line-height: 1.3;
+    margin: 5px 0;
+}
+
+.product-details {
+    font-weight: bold;
+    padding: 3px 0;
+    border-top: 1px dashed #ddd;
+    border-bottom: 1px dashed #ddd;
+    margin: 3px 0;
+    font-size: 10pt;
+    transition: all 0.3s ease;
+}
+
+.product-details.updating {
+    background-color: #f0f0f0;
+}
+
+.storage {
+    font-size: 8pt;
+    line-height: 1.2;
+}
+
+.expiry-dates {
+    font-size: 8pt;
+    padding: 3px 0;
+    border-top: 1px dashed #ddd;
+    margin-top: 3px;
+}
+
+.company-info {
+    font-size: 7pt;
+    line-height: 1.3;
+    margin-top: 3px;
+    border-top: 1px dashed #ddd;
+    padding-top: 3px;
+}
+
+/* Ottimizzazioni per la stampa */
+@media print {
+    @page {
+        margin: 0;
+        size: 80mm 60mm; /* Dimensione tipica per etichette termiche */
+    }
+    
+    body {
+        margin: 0;
+        background: none;
+    }
+    
+    .label-preview {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+    }
+    
+    .label-content {
+        padding: 2mm;
+    }
+    
+    .header {
+        border-bottom: 1px solid black;
+    }
+    
+    .product-details {
+        border-top: 1px solid black;
+        border-bottom: 1px solid black;
+    }
+    
+    .expiry-dates, .company-info {
+        border-top: 1px solid black;
+    }
+}
+
+/* Stili per l'etichetta speciale */
+.special-label-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 0;
+}
+
+/* Aggiungi stile per company-info-top */
+.company-info-top {
+    font-size: 12pt;
+    font-weight: bold;
+    text-align: center;
+    border-bottom: 1px dashed #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.special-field {
+    font-size: 12pt;
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 3px;
+}
+
+.ingredients-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0;
+}
+
+.ingredient-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-square {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12pt;
+}
+
+.ingredient-name {
+    font-size: 12pt;
+    font-weight: 500;
+}
+
+.company-info {
+    margin-top: auto;
+    text-align: center;
+    font-weight: bold;
+    font-size: 10pt;
+}
+
+/* Stili per il form di creazione etichetta speciale */
+.checkbox-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background-color: #f9f9f9;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ingrediente-input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+.remove-btn {
+    background-color: var(--error);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.add-ingrediente-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 8px 12px;
+    margin-top: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+} 

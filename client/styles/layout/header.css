@@ -1,0 +1,46 @@
+/* Header con effetto gradient */
+.app-header {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: white;
+  padding: var(--space-md) var(--space-xl);
+  display: flex;
+  align-items: center;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Logo container */
+.logo-container {
+  margin-right: var(--space-lg);
+  transition: transform var(--transition-fast);
+}
+
+.logo-container:hover {
+  transform: scale(1.05);
+}
+
+.logo {
+  height: 45px;
+  width: auto;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+/* Pulsanti di navigazione nell'header */
+.nav-buttons {
+  margin-left: auto;
+}
+
+.nav-button {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--border-radius);
+  transition: background-color var(--transition-fast);
+  font-weight: 500;
+}
+
+.nav-button:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+} 

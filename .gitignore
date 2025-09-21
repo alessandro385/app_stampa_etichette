@@ -1,0 +1,22 @@
+# Dipendenze e file generati localmente
+node_modules/
+npm-debug.log
+*.log
+
+# Cartelle di sistema
+.DS_Store
+Thumbs.db
+
+# File di configurazione dell'ambiente
+.env
+
+# Escludi la cartella della presentazione
+presentation/
+
+# Escludi la cartella con i dati di esempio
+data_samples/
+
+# File temporanei o di build che potrebbero essere aggiunti in futuro
+dist/
+build/
+.vscode/

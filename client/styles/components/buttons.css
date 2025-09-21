@@ -1,0 +1,302 @@
+/* Stili per i pulsanti */
+button {
+  cursor: pointer;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Pulsante principale */
+.add-button {
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: var(--space-sm) var(--space-lg);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast);
+}
+
+.add-button:hover {
+  background-color: var(--secondary-light);
+}
+
+.add-button .icon {
+  margin-right: var(--space-sm);
+  font-size: 1.2rem;
+}
+
+/* Pulsante di modifica */
+.edit-button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: var(--space-xs) var(--space-md);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+  width: auto;
+  min-width: 100px;
+}
+
+.edit-button:hover {
+  background-color: var(--primary-light);
+}
+
+.edit-button:disabled {
+  background-color: var(--text-light);
+  cursor: not-allowed;
+}
+
+/* Pulsante di stampa */
+.print-button {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: var(--space-xs) var(--space-md);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  width: auto;
+  align-self: flex-start;
+  margin-top: var(--space-sm);
+}
+
+.print-button:hover {
+  background-color: var(--accent-light);
+  color: var(--text-color);
+}
+
+/* Pulsanti di conferma */
+.btn-success {
+  background-color: var(--success);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: var(--space-sm) var(--space-lg);
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+
+.btn-success:hover {
+  opacity: 0.9;
+}
+
+.btn-danger {
+  background-color: var(--error);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: var(--space-sm) var(--space-lg);
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+
+.btn-danger:hover {
+  opacity: 0.9;
+}
+
+/* Stili per le azioni nell'anteprima etichetta */
+.preview-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-md);
+}
+
+/* Stili per i pulsanti di selezione data lotto */
+.batch-date-control {
+  margin-top: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.batch-date-control label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: var(--space-xs);
+  color: var(--text-color);
+  font-size: 0.9rem;
+}
+
+.batch-date-buttons {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.batch-date-btn {
+  flex: 1;
+  padding: var(--space-xs) var(--space-sm);
+  border: 2px solid var(--border-color);
+  background-color: white;
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: 0.9rem;
+  width: auto;
+}
+
+.batch-date-btn:hover {
+  border-color: var(--primary-light);
+}
+
+.batch-date-btn.active {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+/* Stili per i pulsanti di azione nella tabella */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-select, .btn-edit, .btn-delete {
+  padding: 6px 12px;
+  border-radius: var(--border-radius);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: 1px solid;
+}
+
+.btn-select {
+  background-color: transparent;
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.btn-select:hover {
+  background-color: var(--primary-light);
+  color: white;
+}
+
+.btn-edit {
+  background-color: transparent;
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.btn-edit:hover {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+.btn-delete {
+  background-color: transparent;
+  color: var(--error-color);
+  border-color: var(--error-color);
+}
+
+.btn-delete:hover {
+  background-color: var(--error-color);
+  color: white;
+}
+
+/* Migliora lo stile del pulsante di modifica */
+#editButton {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 10px 20px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#editButton:hover {
+  background-color: var(--accent-light);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+#editButton:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#editButton:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Stili per i pulsanti nei form */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: var(--space-sm) var(--space-lg);
+  font-weight: 500;
+  transition: background-color var(--transition-fast);
+  cursor: pointer;
+  min-width: 120px;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-light);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary {
+  background-color: #f5f5f5;
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: var(--space-sm) var(--space-lg);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  min-width: 120px;
+}
+
+.btn-secondary:hover {
+  background-color: #e8e8e8;
+  border-color: #cccccc;
+}
+
+.submit-btn, .cancel-btn {
+  /* Mantenere per retrocompatibilità */
+  font-size: 0.95rem;
+  padding: 10px 20px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submit-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+}
+
+.cancel-btn {
+  background-color: #f5f5f5;
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+} 

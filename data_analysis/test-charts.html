@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Grafici - Nome Tua Azienda</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .chart-container {
+            width: 100%;
+            height: 300px;
+            margin-bottom: 30px;
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        h2 {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Grafici</h1>
+    
+    <h2>Grafico Temporale</h2>
+    <div class="chart-container">
+        <canvas id="testTimeChart"></canvas>
+    </div>
+    
+    <h2>Grafico a Ciambella</h2>
+    <div class="chart-container">
+        <canvas id="testDoughnutChart"></canvas>
+    </div>
+    
+    <h2>Grafico a Torta</h2>
+    <div class="chart-container">
+        <canvas id="testPieChart"></canvas>
+    </div>
+    
+    <script>
+        // Dati di esempio
+        const timeData = [
+            { periodo: '2023-01', printCount: 25, totalCopies: 150 },
+            { periodo: '2023-02', printCount: 30, totalCopies: 180 },
+            { periodo: '2023-03', printCount: 28, totalCopies: 160 },
+            { periodo: '2023-04', printCount: 35, totalCopies: 210 },
+            { periodo: '2023-05', printCount: 40, totalCopies: 250 }
+        ];
+        
+        const productData = [
+            { nome_prodotto: 'Prodotto A', totalCopies: 120 },
+            { nome_prodotto: 'Prodotto B', totalCopies: 80 },
+            { nome_prodotto: 'Prodotto C', totalCopies: 60 },
+            { nome_prodotto: 'Prodotto D', totalCopies: 40 },
+            { nome_prodotto: 'Prodotto E', totalCopies: 30 }
+        ];
+        
+        const categoryData = [
+            { Categoria: 'Categoria 1', totalCopies: 150 },
+            { Categoria: 'Categoria 2', totalCopies: 100 },
+            { Categoria: 'Categoria 3', totalCopies: 80 }
+        ];
+        
+        // Colori
+        const chartColors = [
+            'rgba(52, 152, 219, 0.7)',
+            'rgba(46, 204, 113, 0.7)',
+            'rgba(231, 76, 60, 0.7)',
+            'rgba(241, 196, 15, 0.7)',
+            'rgba(155, 89, 182, 0.7)'
+        ];
+        
+        // Grafico temporale
+        const timeCtx = document.getElementById('testTimeChart').getContext('2d');
+        new Chart(timeCtx, {
+            type: 'bar',
+            data: {
+                labels: timeData.map(item => item.periodo),
+                datasets: [
+                    {
+                        label: 'Numero Stampe',
+                        data: timeData.map(item => item.printCount),
+                        backgroundColor: 'rgba(52, 152, 219, 0.7)',
+                        borderColor: 'rgba(52, 152, 219, 1)',
+                        borderWidth: 1,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Totale Copie',
+                        data: timeData.map(item => item.totalCopies),
+                        backgroundColor: 'rgba(46, 204, 113, 0.7)',
+                        borderColor: 'rgba(46, 204, 113, 1)',
+                        borderWidth: 1,
+                        type: 'line',
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Numero Stampe'
+                        }
+                    },
+                    y1: {
+                        beginAtZero: true,
+                        position: 'right',
+                        grid: {
+                            drawOnChartArea: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Totale Copie'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Grafico a ciambella
+        const doughnutCtx = document.getElementById('testDoughnutChart').getContext('2d');
+        new Chart(doughnutCtx, {
+            type: 'doughnut',
+            data: {
+                labels: productData.map(item => item.nome_prodotto),
+                datasets: [{
+                    data: productData.map(item => item.totalCopies),
+                    backgroundColor: chartColors,
+                    borderColor: chartColors.map(color => color.replace('0.7', '1')),
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+        
+        // Grafico a torta
+        const pieCtx = document.getElementById('testPieChart').getContext('2d');
+        new Chart(pieCtx, {
+            type: 'pie',
+            data: {
+                labels: categoryData.map(item => item.Categoria),
+                datasets: [{
+                    data: categoryData.map(item => item.totalCopies),
+                    backgroundColor: chartColors,
+                    borderColor: chartColors.map(color => color.replace('0.7', '1')),
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    </script>
+</body>
+</html> 

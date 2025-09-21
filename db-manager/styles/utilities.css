@@ -1,0 +1,30 @@
+/* Utility classes */
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.loading {
+    text-align: center;
+    padding: 24px;
+    color: var(--gray-600);
+}
+
+.error-message {
+    background-color: #ffebee;
+    border-left: 4px solid var(--accent-color);
+    padding: 16px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    color: var(--accent-color);
+}

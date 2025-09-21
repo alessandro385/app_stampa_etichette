@@ -1,0 +1,32 @@
+/* Layout principale a griglia con animazione */
+.main-content {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(350px, 1fr);
+  gap: var(--space-lg);
+  margin-bottom: var(--space-md);
+  flex: 1;
+  min-height: 0;
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+  height: 70vh; /* Altezza principale per tabella e anteprima */
+}
+
+/* Layout a tre colonne */
+.three-column-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+/* Layout a due colonne */
+.two-column-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg);
+}
+
+/* Pannello opzioni di stampa ridotto */
+.print-options-container {
+  height: 20vh; /* Altezza ridotta per le opzioni di stampa */
+  margin-top: var(--space-sm);
+} 

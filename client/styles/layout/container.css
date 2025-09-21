@@ -1,0 +1,19 @@
+/* Container principale */
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-lg);
+  height: calc(100vh - 77px); /* Altezza totale meno l'header */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Container con padding ridotto */
+.container-slim {
+  padding: var(--space-sm);
+}
+
+/* Container con larghezza massima più piccola */
+.container-narrow {
+  max-width: 1000px;
+} 

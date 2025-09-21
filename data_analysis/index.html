@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisi Dati Stampe - Nome Tua Azienda</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo-container">
+            <img src="assets/logo.png" alt="ChefService" class="logo">
+        </div>
+        <h1>Analisi Dati Stampe</h1>
+        <nav class="nav-links">
+            <a href="/" class="nav-button" id="homeBtn">Torna alla Stampa</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="dashboard">
+            <div class="stats-cards">
+                <div class="stat-card" id="totalePrints">
+                    <h3>Totale Stampe</h3>
+                    <div class="stat-value">0</div>
+                </div>
+                <div class="stat-card" id="totaleCopie">
+                    <h3>Totale Copie</h3>
+                    <div class="stat-value">0</div>
+                </div>
+                <div class="stat-card" id="prodottiUnici">
+                    <h3>Prodotti Unici</h3>
+                    <div class="stat-value">0</div>
+                </div>
+                <div class="stat-card" id="mediaStampe">
+                    <h3>Media Copie per Stampa</h3>
+                    <div class="stat-value">0</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-controls">
+                    <h3>Andamento Stampe</h3>
+                    <div class="period-selector">
+                        <button data-period="giornaliero" class="period-btn">Giornaliero</button>
+                        <button data-period="settimanale" class="period-btn active">Settimanale</button>
+                        <button data-period="mensile" class="period-btn">Mensile</button>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="timeChart"></canvas>
+                </div>
+            </div>
+
+            <div class="charts-row">
+                <div class="chart-box">
+                    <h3>Top 5 Prodotti Stampati</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="productsChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <h3>Stampe per Categoria</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="categoriesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-table-container">
+                <h3>Registro Stampe</h3>
+                <div class="table-filters">
+                    <input type="text" id="searchInput" placeholder="Cerca prodotto...">
+                    <div class="date-filter">
+                        <label for="dateFrom">Da:</label>
+                        <input type="date" id="dateFrom">
+                        <label for="dateTo">A:</label>
+                        <input type="date" id="dateTo">
+                        <button id="filterBtn">Filtra</button>
+                        <button id="resetBtn">Reset</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table id="stampeTable">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Codice</th>
+                                <th>Prodotto</th>
+                                <th>Categoria</th>
+                                <th>Peso (g)</th>
+                                <th>Copie</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- I dati verranno inseriti qui dinamicamente -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button id="prevPage">Precedente</button>
+                    <span id="pageInfo">Pagina 1 di 1</span>
+                    <button id="nextPage">Successiva</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Aggiungi questo script per assicurarti che il pulsante funzioni correttamente
+        document.getElementById('homeBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = '/';
+        });
+    </script>
+    <script src="scripts/charts.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html> 

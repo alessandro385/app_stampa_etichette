@@ -1,0 +1,79 @@
+/* Effetto hovering per elementi interattivi */
+.interactive {
+  transition: all var(--transition-fast);
+}
+
+.interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Classi di utilità per margini */
+.mt-xs { margin-top: var(--space-xs); }
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mt-xl { margin-top: var(--space-xl); }
+
+.mb-xs { margin-bottom: var(--space-xs); }
+.mb-sm { margin-bottom: var(--space-sm); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+.mb-xl { margin-bottom: var(--space-xl); }
+
+/* Classi di utilità per padding */
+.p-xs { padding: var(--space-xs); }
+.p-sm { padding: var(--space-sm); }
+.p-md { padding: var(--space-md); }
+.p-lg { padding: var(--space-lg); }
+.p-xl { padding: var(--space-xl); }
+
+/* Classi di utilità per testo */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-left { text-align: left; }
+
+.text-primary { color: var(--primary-color); }
+.text-secondary { color: var(--secondary-color); }
+.text-accent { color: var(--accent-color); }
+.text-light { color: var(--text-light); }
+
+/* Classi di utilità per display */
+.flex { display: flex; }
+.flex-column { flex-direction: column; }
+.flex-center { justify-content: center; align-items: center; }
+.flex-between { justify-content: space-between; }
+.flex-around { justify-content: space-around; }
+
+/* Classi di utilità per visibilità */
+.hidden { display: none; }
+.visible { display: block; }
+
+/* Classi di utilità per stato */
+.success { color: var(--success); }
+.warning { color: var(--warning); }
+.error { color: var(--error); }
+
+/* Stato attivo per messaggi */
+#status {
+  padding: var(--space-sm);
+  margin-top: var(--space-sm);
+  border-radius: var(--border-radius);
+  text-align: center;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+#status.active {
+  opacity: 1;
+}
+
+#status.success {
+  background-color: rgba(39, 174, 96, 0.1);
+  color: var(--success);
+}
+
+#status.error {
+  background-color: rgba(229, 62, 62, 0.1);
+  color: var(--error);
+} 

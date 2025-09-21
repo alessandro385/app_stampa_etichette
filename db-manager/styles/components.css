@@ -1,0 +1,145 @@
+/* Buttons */
+.nav-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 16px;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--radius);
+    font-weight: 500;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+}
+
+.nav-button:hover {
+    background-color: var(--primary-dark);
+    box-shadow: var(--shadow-md);
+}
+
+.btn {
+    padding: 12px 16px;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn.primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn.primary:hover {
+    background-color: var(--primary-dark);
+    box-shadow: var(--shadow-md);
+}
+
+.btn.secondary {
+    background-color: var(--gray-200);
+    color: var(--gray-800);
+}
+
+.btn.secondary:hover {
+    background-color: var(--gray-300);
+}
+
+.btn.success {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.btn.success:hover {
+    background-color: #2d8e47;
+    box-shadow: var(--shadow-md);
+}
+
+.btn.danger {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.btn.danger:hover {
+    background-color: #d32f2f;
+    box-shadow: var(--shadow-md);
+}
+
+.btn.info {
+    background-color: var(--info-color);
+    color: white;
+}
+
+.btn.info:hover {
+    background-color: #3367d6;
+    box-shadow: var(--shadow-md);
+}
+
+.btn.add-row-btn {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn.add-row-btn:hover {
+    background-color: #2d8e47;
+}
+
+.btn.add-row-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+/* Inputs */
+#searchInput {
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    width: 100%;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+#searchInput:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+}
+
+/* Notification */
+.notification {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    color: white;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    z-index: 1500;
+    transform: translateX(120%);
+    transition: transform 0.3s ease;
+    max-width: 400px;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.success {
+    background-color: var(--secondary-color);
+}
+
+.notification.error {
+    background-color: var(--accent-color);
+}

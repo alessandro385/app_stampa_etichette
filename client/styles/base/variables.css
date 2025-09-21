@@ -1,0 +1,35 @@
+:root {
+  /* Palette colori moderna e sofisticata */
+  --primary-color: #1e4e8c;
+  --primary-dark: #15355f;
+  --primary-light: #3a75c4;
+  --secondary-color: #e94e77;
+  --secondary-light: #f27799;
+  --accent-color: #00bfa5;
+  --accent-light: #5df2d6;
+  --background-color: #f8f9fa;
+  --card-bg: #ffffff;
+  --text-color: #2d3748;
+  --text-light: #718096;
+  --border-color: #e2e8f0;
+  --success: #27ae60;
+  --warning: #f39c12;
+  --error: #e53e3e;
+  
+  /* Aspetti strutturali */
+  --border-radius-sm: 4px;
+  --border-radius: 8px;
+  --border-radius-lg: 16px;
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow: 0 4px 6px rgba(0,0,0,0.07);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+  --transition-fast: 0.2s ease;
+  --transition: 0.3s ease;
+  
+  /* Spaziature */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+} 

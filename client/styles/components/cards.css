@@ -1,0 +1,83 @@
+/* Componenti con design a card elevato */
+.actions-panel, .preview-panel {
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow);
+  padding: var(--space-lg);
+  transition: box-shadow var(--transition);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.print-controls-panel {
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow);
+  padding: var(--space-md);
+  transition: box-shadow var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.actions-panel:hover, .preview-panel:hover, .print-controls-panel:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Aggiunta di un accento colorato alle cards */
+.actions-panel::before,
+.preview-panel::before,
+.print-controls-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.actions-panel::before {
+  background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+}
+
+.preview-panel::before {
+  background: linear-gradient(90deg, var(--secondary-color), var(--secondary-light));
+}
+
+.print-controls-panel::before {
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-light));
+}
+
+/* Ottimizza il pannello delle azioni */
+.actions-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ottimizza il pannello di anteprima */
+.preview-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Controlli di stampa */
+.print-controls-panel {
+  margin-top: var(--space-sm);
+}
+
+.print-controls-header {
+  margin-bottom: var(--space-sm);
+}
+
+.print-controls-header h3 {
+  font-size: 1rem;
+  margin-bottom: var(--space-xs);
+}
+
+/* Ottimizza la tabella dei prodotti */
+.products-table-container {
+  flex: 1;
+  overflow-y: auto;
+} 
